@@ -1,9 +1,9 @@
 // TV: solo renderiza lo que le llega del celular. Nunca recibe respuestas.
 
-import { conectarASala, normalizarCodigo, esLocal } from './net.js';
-import { consigna } from './roscos.js';
-import { firma } from './game.js';
-import { roscoSVG, formatoTiempo, esc } from './rosco-view.js';
+import { conectarASala, normalizarCodigo, esLocal } from './net.js?v=3';
+import { consigna } from './roscos.js?v=3';
+import { firma } from './game.js?v=3';
+import { roscoSVG, formatoTiempo, esc } from './rosco-view.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const CLAVE = 'pasapalabra.tv.codigo';

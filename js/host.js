@@ -4,10 +4,10 @@
 import {
   crearPartida, empezar, tick, pausar, reanudar, correcta, incorrecta, pasapalabra,
   deshacer, terminar, puedeDeshacer, resultado, letraActual, estadoPublico, firma,
-} from './game.js';
-import { cargarBanco, elegirRosco, consigna } from './roscos.js';
-import { abrirSala, esLocal } from './net.js';
-import { roscoSVG, formatoTiempo, esc } from './rosco-view.js';
+} from './game.js?v=3';
+import { cargarBanco, elegirRosco, consigna } from './roscos.js?v=3';
+import { abrirSala, esLocal } from './net.js?v=3';
+import { roscoSVG, formatoTiempo, esc } from './rosco-view.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const CLAVE = 'pasapalabra.host.v1';
