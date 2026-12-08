@@ -4,7 +4,7 @@ El rosco de Pasapalabra para jugar con amigos. **El celular es el control** (ve 
 
 - 27 letras (A–Z con Ñ), consignas "Empieza con…" y "Contiene la…".
 - **2 jugadores por turnos** (cada uno con su rosco y su reloj de 2:30) o **un solo rosco**.
-- 23 roscos de cultura general en español rioplatense, en tres niveles: **fácil** (3, vocabulario cotidiano), **medio** (10, cultura general de secundaria: geografía, historia, literatura, arte y ciencias) y **difícil** (10, términos y personajes más específicos). Se elige uno puntual, al azar o al azar por nivel.
+- 20 roscos de cultura general en español rioplatense, sin tema fijo (cada uno mezcla historia, geografía, literatura, arte, ciencias, lengua…), en tres niveles: **fácil** (1, vocabulario cotidiano), **medio** (10, cultura general de secundaria) y **difícil** (9, términos y personajes más específicos). En 2 jugadores elegís el rosco de cada uno (o "distinto al azar", o el mismo). Se puede jugar **sin tiempo**: no hay reloj y termina cuando se resuelven todas las letras.
 - Sin servidor propio: sitio estático + WebRTC (PeerJS) entre el celular y el TV.
 
 ## Cómo jugar
@@ -12,7 +12,7 @@ El rosco de Pasapalabra para jugar con amigos. **El celular es el control** (ve 
 1. **Publicá el sitio** (ver abajo) y abrí `index.html` en el **celular**. Te muestra un código de sala de 4 letras.
 2. En el **TV**, abrí `tv.html` desde el navegador del Smart TV y escribí el código. También podés tocar **Copiar link del TV** y abrir ese link ya con la sala cargada.
    - Si el TV no tiene navegador: abrí el link del TV en una notebook o en el celular y mandalo al televisor con *Enviar pestaña* (Chromecast) o duplicando pantalla (AirPlay / HDMI). **Ojo:** no transmitas la pestaña del control, solo la del TV.
-3. En el celular elegí modo, nombres, rosco y tiempo → **Armar partida** → **Empezar**.
+3. En el celular elegí modo, nombres, rosco de cada jugador y tiempo (o *Sin tiempo*) → **Armar partida** → **Empezar**.
 4. Con cada letra, leé la definición en voz alta y tocá:
    - **✔ Correcta**: la letra se pone verde y sigue el mismo jugador.
    - **✘ Incorrecta**: se pone roja y pasa el turno al otro jugador.

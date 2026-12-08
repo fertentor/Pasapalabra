@@ -42,6 +42,7 @@ function pintarConexion() {
 function tiempoDe(i) {
   const { estado, recibidoEn } = ultimo;
   const base = estado.jugadores[i].remainingMs;
+  if (base == null) return null; // sin tiempo
   const corre = estado.fase === 'jugando' && estado.turno === i && !estado.jugadores[i].finished;
   return corre ? base - (performance.now() - recibidoEn) : base;
 }
@@ -51,7 +52,7 @@ function pintarTiempos() {
   document.querySelectorAll('[data-tiempo]').forEach((el) => {
     const ms = tiempoDe(Number(el.dataset.tiempo));
     el.textContent = formatoTiempo(ms);
-    el.classList.toggle('urgente', ms <= 10_000);
+    el.classList.toggle('urgente', ms != null && ms <= 10_000);
   });
 }
 

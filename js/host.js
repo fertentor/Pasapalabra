@@ -15,7 +15,7 @@ const CLAVE = 'pasapalabra.host.v1';
 let banco = [];
 let sala = null;
 let estado = null; // null = en el menú
-let ajustes = { modo: 'dos', n1: '', n2: '', rosco: 'azar', distinto: false, tiempo: 150 };
+let ajustes = { modo: 'dos', n1: '', n2: '', rosco: 'azar', rosco2: 'distinto', tiempo: 150 };
 let ultimoRoscoId = null;
 let tvs = 0;
 let ultimaFirma = '';
@@ -73,7 +73,6 @@ function urlTV() {
 }
 
 function llenarRoscos() {
-  const sel = $('selRosco');
   const dif = { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil' };
   const opciones = [
     '<option value="azar">🎲 Al azar</option>',
@@ -85,8 +84,13 @@ function llenarRoscos() {
           .map((r) => `<option value="${esc(r.id)}">${esc(r.titulo)}</option>`)
           .join('')}</optgroup>`,
     ),
-  ];
-  sel.innerHTML = opciones.join('');
+  ].join('');
+  $('selRosco').innerHTML = opciones;
+  // El jugador 2 puede repetir el rosco del 1, tener uno distinto al azar o uno puntual.
+  $('selRosco2').innerHTML =
+    '<option value="distinto">🎲 Distinto al del jugador 1 (al azar)</option>' +
+    '<option value="igual">El mismo que el jugador 1</option>' +
+    opciones;
 }
 
 function aplicarAjustesAlForm() {
@@ -95,7 +99,7 @@ function aplicarAjustesAlForm() {
   f.elements.n1.value = ajustes.n1;
   f.elements.n2.value = ajustes.n2;
   if ([...f.elements.rosco.options].some((o) => o.value === ajustes.rosco)) f.elements.rosco.value = ajustes.rosco;
-  f.elements.distinto.checked = ajustes.distinto;
+  if ([...f.elements.rosco2.options].some((o) => o.value === ajustes.rosco2)) f.elements.rosco2.value = ajustes.rosco2;
   f.elements.tiempo.value = String(ajustes.tiempo);
   actualizarForm();
 }
@@ -107,7 +111,7 @@ function leerForm() {
     n1: f.n1.value.trim(),
     n2: f.n2.value.trim(),
     rosco: f.rosco.value,
-    distinto: f.distinto.checked,
+    rosco2: f.rosco2.value,
     tiempo: Number(f.tiempo.value),
   };
 }
@@ -115,17 +119,23 @@ function leerForm() {
 function actualizarForm() {
   const dos = $('formAjustes').elements.modo.value === 'dos';
   $('lblJ2').hidden = !dos;
-  $('lblDistinto').hidden = !dos;
+  $('lblRosco2').hidden = !dos;
+  $('txtRosco1').textContent = dos ? 'Rosco del jugador 1' : 'Rosco';
+}
+
+function opcionesDe(valor) {
+  return valor.startsWith('azar') ? { id: 'azar', dificultad: valor.split(':')[1] ?? 'todas' } : { id: valor };
 }
 
 function nuevaPartida() {
-  const sel = ajustes.rosco;
-  const opciones = sel.startsWith('azar') ? { id: 'azar', dificultad: sel.split(':')[1] ?? 'todas' } : { id: sel };
-  const r1 = elegirRosco(banco, opciones, ultimoRoscoId);
+  const r1 = elegirRosco(banco, opcionesDe(ajustes.rosco), ultimoRoscoId);
   let r2 = r1;
-  if (ajustes.modo === 'dos' && ajustes.distinto) {
+  if (ajustes.modo === 'dos' && ajustes.rosco2 !== 'igual') {
+    const puntual = banco.find((r) => r.id === ajustes.rosco2); // un rosco puntual se respeta tal cual
     const otros = banco.filter((r) => r.id !== r1.id);
-    r2 = elegirRosco(otros.length ? otros : banco, opciones.id === 'azar' ? opciones : { id: 'azar' });
+    const pool = otros.length ? otros : banco;
+    const opc = ajustes.rosco2 === 'distinto' ? { id: 'azar' } : opcionesDe(ajustes.rosco2);
+    r2 = puntual ?? elegirRosco(pool, opc);
   }
   ultimoRoscoId = r1.id;
   setEstado(
@@ -133,7 +143,7 @@ function nuevaPartida() {
       modo: ajustes.modo,
       nombres: [ajustes.n1, ajustes.n2],
       roscos: [r1, r2],
-      tiempoMs: ajustes.tiempo * 1000,
+      tiempoMs: ajustes.tiempo > 0 ? ajustes.tiempo * 1000 : null,
     }),
   );
 }

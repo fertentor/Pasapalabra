@@ -1,7 +1,7 @@
 [
   {
     "id": "general-facil",
-    "titulo": "Cultura general · Fácil",
+    "titulo": "Fácil",
     "dificultad": "facil",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Madre de tu mamá o de tu papá.","respuesta":"abuela"},
@@ -34,76 +34,8 @@
     ]
   },
   {
-    "id": "comida-bebida",
-    "titulo": "Comida y bebida",
-    "dificultad": "facil",
-    "letras": [
-      {"letra":"A","tipo":"empieza","definicion":"Comida argentina por excelencia, cocinada en la parrilla.","respuesta":"asado"},
-      {"letra":"B","tipo":"empieza","definicion":"Corte de cerdo muy usado en sándwiches.","respuesta":"bondiola"},
-      {"letra":"C","tipo":"empieza","definicion":"Sándwich de chorizo a la parrilla.","respuesta":"choripán"},
-      {"letra":"D","tipo":"empieza","definicion":"Untable marrón hecho con leche y azúcar, ideal para alfajores.","respuesta":"dulce de leche"},
-      {"letra":"E","tipo":"empieza","definicion":"Masa rellena y cerrada que se hornea o se fríe.","respuesta":"empanada"},
-      {"letra":"F","tipo":"empieza","definicion":"Pasta larga que se sirve con tuco.","respuesta":"fideos"},
-      {"letra":"G","tipo":"empieza","definicion":"Bebida dulce y con burbujas.","respuesta":"gaseosa"},
-      {"letra":"H","tipo":"empieza","definicion":"Medallón de carne entre dos panes redondos.","respuesta":"hamburguesa"},
-      {"letra":"I","tipo":"empieza","definicion":"Cada uno de los elementos que se necesitan para hacer una receta.","respuesta":"ingrediente"},
-      {"letra":"J","tipo":"empieza","definicion":"Fiambre que se saca de la pata del cerdo.","respuesta":"jamón"},
-      {"letra":"K","tipo":"empieza","definicion":"Salsa de tomate dulce que acompaña las papas fritas.","respuesta":"ketchup"},
-      {"letra":"L","tipo":"empieza","definicion":"Legumbre chiquita, base de un guiso muy popular.","respuesta":"lentejas"},
-      {"letra":"M","tipo":"empieza","definicion":"Bife empanado y frito o al horno, plato clásico argentino.","respuesta":"milanesa"},
-      {"letra":"N","tipo":"empieza","definicion":"Fruta cítrica de la que se hace jugo.","respuesta":"naranja"},
-      {"letra":"Ñ","tipo":"contiene","definicion":"Hongo comestible blanco que se pone en pizzas y ensaladas.","respuesta":"champiñón"},
-      {"letra":"O","tipo":"empieza","definicion":"Preparación de huevos batidos que se cocina doblada en la sartén.","respuesta":"omelette"},
-      {"letra":"P","tipo":"empieza","definicion":"Masa redonda con salsa de tomate y muzzarella, nacida en Nápoles.","respuesta":"pizza"},
-      {"letra":"Q","tipo":"empieza","definicion":"Semilla andina muy nutritiva que se cocina como el arroz.","respuesta":"quinoa"},
-      {"letra":"R","tipo":"empieza","definicion":"Pasta rellena en cuadraditos.","respuesta":"ravioles"},
-      {"letra":"S","tipo":"empieza","definicion":"Fruta enorme, verde por fuera y roja por dentro, con semillas negras.","respuesta":"sandía"},
-      {"letra":"T","tipo":"empieza","definicion":"Masa abierta rellena con verduras, queso o jamón, que se hornea.","respuesta":"tarta"},
-      {"letra":"U","tipo":"empieza","definicion":"Esparcir manteca o mermelada sobre una tostada.","respuesta":"untar"},
-      {"letra":"V","tipo":"empieza","definicion":"Bebida alcohólica que se hace con uvas fermentadas; el malbec es el más famoso del país.","respuesta":"vino"},
-      {"letra":"W","tipo":"contiene","definicion":"Masa cuadriculada y dulce que se sirve con miel o frutas.","respuesta":"waffle"},
-      {"letra":"X","tipo":"contiene","definicion":"Se dice de lo que combina dos o más cosas, como el sándwich de jamón y queso.","respuesta":"mixto"},
-      {"letra":"Y","tipo":"empieza","definicion":"Lácteo cremoso fermentado que se toma en vasito o con cereales.","respuesta":"yogur"},
-      {"letra":"Z","tipo":"empieza","definicion":"Verdura naranja que comen los conejos.","respuesta":"zanahoria"}
-    ]
-  },
-  {
-    "id": "vida-cotidiana",
-    "titulo": "Vida cotidiana",
-    "dificultad": "facil",
-    "letras": [
-      {"letra":"A","tipo":"empieza","definicion":"Se pone en la cama para apoyar la cabeza.","respuesta":"almohada"},
-      {"letra":"B","tipo":"empieza","definicion":"Ambiente de la casa con ducha e inodoro.","respuesta":"baño"},
-      {"letra":"C","tipo":"empieza","definicion":"Lugar de la casa donde se prepara la comida.","respuesta":"cocina"},
-      {"letra":"D","tipo":"empieza","definicion":"Primera comida del día.","respuesta":"desayuno"},
-      {"letra":"E","tipo":"empieza","definicion":"Superficie en la que te ves reflejado.","respuesta":"espejo"},
-      {"letra":"F","tipo":"empieza","definicion":"Cobertor de abrigo que se usa en la cama.","respuesta":"frazada"},
-      {"letra":"G","tipo":"empieza","definicion":"Prenda para la cabeza con visera.","respuesta":"gorra"},
-      {"letra":"H","tipo":"empieza","definicion":"Electrodoméstico que mantiene fríos los alimentos.","respuesta":"heladera"},
-      {"letra":"I","tipo":"empieza","definicion":"Estación más fría del año.","respuesta":"invierno"},
-      {"letra":"J","tipo":"empieza","definicion":"Producto con el que te lavás las manos.","respuesta":"jabón"},
-      {"letra":"K","tipo":"empieza","definicion":"Mil gramos, unidad con la que se compra la carne.","respuesta":"kilo"},
-      {"letra":"L","tipo":"empieza","definicion":"La usás para abrir la puerta de tu casa.","respuesta":"llave"},
-      {"letra":"M","tipo":"empieza","definicion":"Bolso que se lleva en la espalda para ir a la escuela.","respuesta":"mochila"},
-      {"letra":"N","tipo":"empieza","definicion":"Momento del día en que oscurece.","respuesta":"noche"},
-      {"letra":"Ñ","tipo":"contiene","definicion":"Parte del día entre el amanecer y el mediodía.","respuesta":"mañana"},
-      {"letra":"O","tipo":"empieza","definicion":"Calzado de verano que se sostiene con una tira entre los dedos.","respuesta":"ojotas"},
-      {"letra":"P","tipo":"empieza","definicion":"Abertura por donde se entra y se sale de una habitación.","respuesta":"puerta"},
-      {"letra":"Q","tipo":"empieza","definicion":"Casa de fin de semana con parque y pileta.","respuesta":"quinta"},
-      {"letra":"R","tipo":"empieza","definicion":"Prenda de algodón de mangas cortas.","respuesta":"remera"},
-      {"letra":"S","tipo":"empieza","definicion":"Mueble mullido donde se sientan varias personas a mirar tele.","respuesta":"sillón"},
-      {"letra":"T","tipo":"empieza","definicion":"Aparato donde se ven programas y películas.","respuesta":"televisor"},
-      {"letra":"U","tipo":"empieza","definicion":"Parte dura que protege la punta de los dedos.","respuesta":"uña"},
-      {"letra":"V","tipo":"empieza","definicion":"Abertura en la pared por donde entra la luz.","respuesta":"ventana"},
-      {"letra":"W","tipo":"contiene","definicion":"Red inalámbrica que permite conectarse a internet sin cables.","respuesta":"wifi"},
-      {"letra":"X","tipo":"contiene","definicion":"Conjunto de palabras escritas, como las de un mensaje o un libro.","respuesta":"texto"},
-      {"letra":"Y","tipo":"empieza","definicion":"Parte amarilla del huevo.","respuesta":"yema"},
-      {"letra":"Z","tipo":"empieza","definicion":"Calzado deportivo con suela de goma.","respuesta":"zapatilla"}
-    ]
-  },
-  {
     "id": "cultura-general-medio-1",
-    "titulo": "Cultura general · Medio 1",
+    "titulo": "Medio 1",
     "dificultad": "medio",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Cerro de los Andes, el más alto fuera de Asia.","respuesta":"Aconcagua"},
@@ -137,7 +69,7 @@
   },
   {
     "id": "cultura-general-medio-2",
-    "titulo": "Cultura general · Medio 2",
+    "titulo": "Medio 2",
     "dificultad": "medio",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Ciudad alta y fortificada de las antiguas ciudades griegas; la de Atenas es la más famosa.","respuesta":"acrópolis"},
@@ -171,7 +103,7 @@
   },
   {
     "id": "cultura-general-medio-3",
-    "titulo": "Cultura general · Medio 3",
+    "titulo": "Medio 3",
     "dificultad": "medio",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Acuerdo entre bandos enfrentados para suspender los combates; el de 1918 puso fin a la Primera Guerra Mundial.","respuesta":"armisticio"},
@@ -205,7 +137,7 @@
   },
   {
     "id": "cultura-general-medio-4",
-    "titulo": "Cultura general · Medio 4",
+    "titulo": "Medio 4",
     "dificultad": "medio",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Conjunto de islas agrupadas en una misma zona del mar, como Hawái o las Malvinas.","respuesta":"archipiélago"},
@@ -239,7 +171,7 @@
   },
   {
     "id": "cultura-general-medio-5",
-    "titulo": "Cultura general · Medio 5",
+    "titulo": "Medio 5",
     "dificultad": "medio",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"La arteria más grande del cuerpo humano, que sale del corazón.","respuesta":"aorta"},
@@ -273,7 +205,7 @@
   },
   {
     "id": "cultura-general-medio-6",
-    "titulo": "Cultura general · Medio 6",
+    "titulo": "Medio 6",
     "dificultad": "medio",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Sabio de Siracusa que, según la leyenda, gritó \"¡Eureka!\" al descubrir el principio de la flotación.","respuesta":"Arquímedes"},
@@ -307,7 +239,7 @@
   },
   {
     "id": "cultura-general-medio-7",
-    "titulo": "Cultura general · Medio 7",
+    "titulo": "Medio 7",
     "dificultad": "medio",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Conjunto de palacios y fortaleza musulmana de Granada, en España.","respuesta":"Alhambra"},
@@ -341,7 +273,7 @@
   },
   {
     "id": "cultura-general-medio-8",
-    "titulo": "Cultura general · Medio 8",
+    "titulo": "Medio 8",
     "dificultad": "medio",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"En las ciudades griegas, plaza pública donde los ciudadanos se reunían a debatir y comerciar.","respuesta":"ágora"},
@@ -375,7 +307,7 @@
   },
   {
     "id": "cultura-general-medio-9",
-    "titulo": "Cultura general · Medio 9",
+    "titulo": "Medio 9",
     "dificultad": "medio",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Punto más alto o de mayor esplendor de un proceso, un imperio o una carrera.","respuesta":"apogeo"},
@@ -409,7 +341,7 @@
   },
   {
     "id": "cultura-general-medio-10",
-    "titulo": "Cultura general · Medio 10",
+    "titulo": "Medio 10",
     "dificultad": "medio",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Isla legendaria que, según Platón, fue tragada por el mar.","respuesta":"Atlántida"},
@@ -443,7 +375,7 @@
   },
   {
     "id": "cultura-general-dificil-1",
-    "titulo": "Cultura general · Difícil 1",
+    "titulo": "Difícil 1",
     "dificultad": "dificil",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Se dice de un texto atribuido falsamente a un autor, o de los libros bíblicos que la Iglesia no reconoce como inspirados.","respuesta":"apócrifo"},
@@ -477,7 +409,7 @@
   },
   {
     "id": "cultura-general-dificil-2",
-    "titulo": "Cultura general · Difícil 2",
+    "titulo": "Difícil 2",
     "dificultad": "dificil",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Proposición tan evidente que se admite sin demostración y sirve de base a una teoría.","respuesta":"axioma"},
@@ -511,7 +443,7 @@
   },
   {
     "id": "cultura-general-dificil-3",
-    "titulo": "Cultura general · Difícil 3",
+    "titulo": "Difícil 3",
     "dificultad": "dificil",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Figura retórica por la que se nombra a alguien con un epíteto en lugar de su nombre, como \"el Libertador\".","respuesta":"antonomasia"},
@@ -545,7 +477,7 @@
   },
   {
     "id": "cultura-general-dificil-4",
-    "titulo": "Cultura general · Difícil 4",
+    "titulo": "Difícil 4",
     "dificultad": "dificil",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Cueva cántabra famosa por sus bisontes pintados en el Paleolítico.","respuesta":"Altamira"},
@@ -579,7 +511,7 @@
   },
   {
     "id": "cultura-general-dificil-5",
-    "titulo": "Cultura general · Difícil 5",
+    "titulo": "Difícil 5",
     "dificultad": "dificil",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Persona que copiaba textos a mano, sobre todo en la Edad Media.","respuesta":"amanuense"},
@@ -613,7 +545,7 @@
   },
   {
     "id": "cultura-general-dificil-6",
-    "titulo": "Cultura general · Difícil 6",
+    "titulo": "Difícil 6",
     "dificultad": "dificil",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Filósofo griego de Mileto que propuso lo ilimitado como principio de todas las cosas.","respuesta":"Anaximandro"},
@@ -647,7 +579,7 @@
   },
   {
     "id": "cultura-general-dificil-7",
-    "titulo": "Cultura general · Difícil 7",
+    "titulo": "Difícil 7",
     "dificultad": "dificil",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Reunión nocturna de brujas con el demonio, según la tradición medieval.","respuesta":"aquelarre"},
@@ -681,7 +613,7 @@
   },
   {
     "id": "cultura-general-dificil-8",
-    "titulo": "Cultura general · Difícil 8",
+    "titulo": "Difícil 8",
     "dificultad": "dificil",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Error de ubicar un hecho o un objeto en una época que no le corresponde.","respuesta":"anacronismo"},
@@ -715,7 +647,7 @@
   },
   {
     "id": "general-dificil",
-    "titulo": "Cultura general · Difícil 9",
+    "titulo": "Difícil 9",
     "dificultad": "dificil",
     "letras": [
       {"letra":"A","tipo":"empieza","definicion":"Antigua práctica que buscaba convertir metales comunes en oro.","respuesta":"alquimia"},
@@ -745,40 +677,6 @@
       {"letra":"X","tipo":"contiene","definicion":"Situación de quien debe vivir lejos de su patria, generalmente por motivos políticos.","respuesta":"exilio"},
       {"letra":"Y","tipo":"empieza","definicion":"Colocación de cosas una al lado de otra, sin nexo que las una.","respuesta":"yuxtaposición"},
       {"letra":"Z","tipo":"empieza","definicion":"Inquietud y angustia por no saber qué va a pasar.","respuesta":"zozobra"}
-    ]
-  },
-  {
-    "id": "ciencia-tecnologia",
-    "titulo": "Ciencia y tecnología",
-    "dificultad": "dificil",
-    "letras": [
-      {"letra":"A","tipo":"empieza","definicion":"Partícula mínima de un elemento químico, formada por protones, neutrones y electrones.","respuesta":"átomo"},
-      {"letra":"B","tipo":"empieza","definicion":"Microorganismo unicelular que puede causar infecciones.","respuesta":"bacteria"},
-      {"letra":"C","tipo":"empieza","definicion":"Estructura de ADN que contiene la información genética.","respuesta":"cromosoma"},
-      {"letra":"D","tipo":"empieza","definicion":"Unidad que mide la intensidad del sonido.","respuesta":"decibel"},
-      {"letra":"E","tipo":"empieza","definicion":"Partícula de carga negativa que gira alrededor del núcleo.","respuesta":"electrón"},
-      {"letra":"F","tipo":"empieza","definicion":"Proceso por el cual las plantas producen su alimento con la luz.","respuesta":"fotosíntesis"},
-      {"letra":"G","tipo":"empieza","definicion":"Fuerza que atrae los cuerpos hacia el centro de la Tierra.","respuesta":"gravedad"},
-      {"letra":"H","tipo":"empieza","definicion":"Elemento más liviano y abundante del universo.","respuesta":"hidrógeno"},
-      {"letra":"I","tipo":"empieza","definicion":"Tendencia de un cuerpo a mantener su estado de reposo o de movimiento.","respuesta":"inercia"},
-      {"letra":"J","tipo":"empieza","definicion":"Unidad de energía del Sistema Internacional.","respuesta":"joule"},
-      {"letra":"K","tipo":"empieza","definicion":"Unidad de temperatura cuyo cero es el cero absoluto.","respuesta":"kelvin"},
-      {"letra":"L","tipo":"empieza","definicion":"Haz de luz concentrado y potente usado en cirugías y lectores.","respuesta":"láser"},
-      {"letra":"M","tipo":"empieza","definicion":"Orgánulo celular que produce energía, la usina de la célula.","respuesta":"mitocondria"},
-      {"letra":"N","tipo":"empieza","definicion":"Célula del sistema nervioso que transmite impulsos eléctricos.","respuesta":"neurona"},
-      {"letra":"Ñ","tipo":"contiene","definicion":"Onda que transmite información, como la que recibe una antena.","respuesta":"señal"},
-      {"letra":"O","tipo":"empieza","definicion":"Reacción química que causa el óxido en el hierro.","respuesta":"oxidación"},
-      {"letra":"P","tipo":"empieza","definicion":"Partícula de carga positiva que se encuentra en el núcleo del átomo.","respuesta":"protón"},
-      {"letra":"Q","tipo":"empieza","definicion":"Partícula elemental que forma protones y neutrones.","respuesta":"quark"},
-      {"letra":"R","tipo":"empieza","definicion":"Disciplina que diseña y construye robots.","respuesta":"robótica"},
-      {"letra":"S","tipo":"empieza","definicion":"Cuerpo que gira alrededor de un planeta, natural o artificial.","respuesta":"satélite"},
-      {"letra":"T","tipo":"empieza","definicion":"Rama de la física que estudia el calor y la energía.","respuesta":"termodinámica"},
-      {"letra":"U","tipo":"empieza","definicion":"Radiación invisible del sol que causa las quemaduras de piel.","respuesta":"ultravioleta"},
-      {"letra":"V","tipo":"empieza","definicion":"Preparado que estimula las defensas para prevenir una enfermedad.","respuesta":"vacuna"},
-      {"letra":"W","tipo":"contiene","definicion":"Conjunto de programas y datos de una computadora, a diferencia de lo físico.","respuesta":"software"},
-      {"letra":"X","tipo":"contiene","definicion":"Sustancia venenosa producida por un ser vivo.","respuesta":"toxina"},
-      {"letra":"Y","tipo":"empieza","definicion":"Elemento químico usado como antiséptico y que se agrega a la sal.","respuesta":"yodo"},
-      {"letra":"Z","tipo":"empieza","definicion":"Célula que resulta de la unión del óvulo con el espermatozoide.","respuesta":"zigoto"}
     ]
   }
 ]

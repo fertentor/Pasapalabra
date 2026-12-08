@@ -161,6 +161,37 @@ await tv2.click('#formCodigo button');
 await tv2.waitForSelector('.tv-overlay.fin');
 console.log('✔ Un TV que entra tarde con el código recibe el estado actual');
 
+// ------------------------- sin tiempo + rosco puntual para cada jugador
+await cel.click('[data-acc=menu]');
+await cel.waitForSelector('#vistaLobby:not([hidden])');
+await cel.check('[name=modo][value=dos]');
+await cel.selectOption('[name=rosco]', 'general-facil');
+await cel.selectOption('[name=rosco2]', 'cultura-general-medio-1');
+await cel.selectOption('[name=tiempo]', '0');
+await shot(cel, '08-celular-menu-sin-tiempo');
+await cel.click('#btnArmar');
+await cel.waitForSelector('#overlay [data-acc=empezar]');
+const tituloDe = (id) => banco.find((r) => r.id === id).titulo;
+const listo = await cel.textContent('#overlay .overlay-card');
+assert.ok(listo.includes(tituloDe('general-facil')) && listo.includes(tituloDe('cultura-general-medio-1')), `faltan los dos roscos: ${listo}`);
+await cel.click('[data-acc=empezar]');
+await tv.waitForSelector('.tv-definicion');
+assert.equal((await tv.textContent('[data-tiempo="0"]')).trim(), '∞');
+assert.equal((await tv.textContent('[data-tiempo="1"]')).trim(), '∞');
+await shot(tv, '08-tv-sin-tiempo');
+await cel.waitForTimeout(1200);
+assert.equal((await tv.textContent('[data-tiempo="0"]')).trim(), '∞', 'el reloj no debería correr');
+console.log('✔ Sin tiempo: el TV muestra ∞ y no hay reloj corriendo');
+await cel.click('#btnPasa');
+await cel.waitForSelector('#overlay [data-acc=seguir]');
+await cel.click('[data-acc=seguir]');
+const defBeto = banco.find((r) => r.id === 'cultura-general-medio-1').letras[0].definicion;
+await tv.waitForFunction((d) => document.querySelector('.tv-definicion')?.textContent.trim() === d, defBeto);
+console.log('✔ Rosco del jugador 2 elegido: Beto juega "' + tituloDe('cultura-general-medio-1') + '"');
+cel.once('dialog', (d) => d.accept());
+await cel.click('#btnTerminar');
+await tv.waitForSelector('.tv-overlay.fin');
+
 // -------------------------------------------- 404: mayúsculas y rutas raras
 // (lo que pasa si el teclado del TV capitaliza: /Tv.html no existe en Pages)
 const tv3 = await context.newPage();

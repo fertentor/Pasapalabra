@@ -39,6 +39,7 @@ function nuevoJugador(nombre, rosco, tiempoMs) {
  * @param {number} [opts.tiempoMs]
  */
 export function crearPartida({ modo = 'dos', nombres = [], roscos, tiempoMs = TIEMPO_DEFAULT_MS }) {
+  // tiempoMs = null → partida sin tiempo (termina al resolver todas las letras)
   const cantidad = modo === 'solo' ? 1 : 2;
   const jugadores = Array.from({ length: cantidad }, (_, i) =>
     nuevoJugador(nombres[i]?.trim() || `Jugador ${i + 1}`, roscos[i] ?? roscos[0], tiempoMs),
@@ -110,6 +111,7 @@ export function tick(state, ahora) {
   const dt = Math.max(0, ahora - state.lastTickAt);
   const s = copiar(state);
   s.lastTickAt = ahora;
+  if (state.tiempoMs == null) return s; // partida sin tiempo: el reloj no descuenta
   const p = s.jugadores[s.turno];
   p.remainingMs = Math.max(0, p.remainingMs - dt);
   if (p.remainingMs === 0) p.finished = true;
@@ -183,7 +185,7 @@ export function deshacer(state, ahora) {
   s.jugadores.forEach((p, i) => {
     const previo = snap.jugadores[i];
     p.cursor = previo.cursor;
-    p.finished = previo.finished || p.remainingMs <= 0;
+    p.finished = previo.finished || (p.remainingMs != null && p.remainingMs <= 0);
     p.letras = p.letras.map((l, j) => ({ ...l, estado: previo.estados[j] }));
   });
   return asentar(s);

@@ -28,6 +28,7 @@ export function roscoSVG(letras, cursor, { activo = true, etiqueta = 'Rosco' } =
 
 /** m:ss */
 export function formatoTiempo(ms) {
+  if (ms == null) return '∞'; // partida sin tiempo
   const total = Math.ceil(Math.max(0, ms) / 1000);
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 }

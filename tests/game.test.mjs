@@ -40,7 +40,7 @@ test('hay roscos de las tres dificultades, con buena cantidad de medios y difíc
   const cuenta = (d) => banco.filter((r) => r.dificultad === d).length;
   assert.ok(cuenta('facil') >= 1, 'facil');
   assert.ok(cuenta('medio') >= 10, `medio: ${cuenta('medio')}`);
-  assert.ok(cuenta('dificil') >= 10, `dificil: ${cuenta('dificil')}`);
+  assert.ok(cuenta('dificil') >= 9, `dificil: ${cuenta('dificil')}`);
 });
 
 test('en medio y difícil no hay respuestas de 3 letras o menos (chequeo de calibración)', () => {
@@ -88,9 +88,9 @@ test('normalizar conserva la ñ y quita tildes', () => {
 });
 
 test('elegirRosco: puntual, filtrado por dificultad y sin repetir el último', () => {
-  assert.equal(elegirRosco(banco, { id: 'ciencia-tecnologia' }).id, 'ciencia-tecnologia');
+  assert.equal(elegirRosco(banco, { id: 'general-facil' }).id, 'general-facil');
   for (let i = 0; i < 20; i++) assert.equal(elegirRosco(banco, { dificultad: 'dificil' }).dificultad, 'dificil');
-  for (let i = 0; i < 20; i++) assert.notEqual(elegirRosco(banco, {}, 'ciencia-tecnologia').id, 'ciencia-tecnologia');
+  for (let i = 0; i < 20; i++) assert.notEqual(elegirRosco(banco, {}, 'general-facil').id, 'general-facil');
   // si es el único del pool, igual lo devuelve
   assert.equal(elegirRosco([banco[0]], {}, banco[0].id).id, banco[0].id);
 });
@@ -409,4 +409,45 @@ test('firma cambia con el estado pero no con el reloj', () => {
   assert.equal(firma(estadoPublico(tick(s, 5000))), f0);
   assert.notEqual(firma(estadoPublico(correcta(s, 5000))), f0);
   assert.equal(firma(s), firma(estadoPublico(s)).replace(/^/, '') && firma(s));
+});
+
+// ---- partida sin tiempo ----------------------------------------------------
+test('sin tiempo: el reloj no descuenta y nadie termina por tiempo', () => {
+  let s = iniciar('dos', { tiempoMs: null });
+  assert.equal(s.jugadores[0].remainingMs, null);
+  s = tick(s, 10 * 60 * 60 * 1000); // diez horas después
+  assert.equal(s.fase, 'jugando');
+  assert.equal(s.jugadores[0].remainingMs, null);
+  assert.equal(s.jugadores[0].finished, false);
+});
+
+test('sin tiempo: termina solo al resolver los dos roscos', () => {
+  let s = iniciar('dos', { tiempoMs: null });
+  let t = 1_000_000;
+  for (let guard = 0; s.fase !== 'fin' && guard < 200; guard++) {
+    s = seguir(s, t);
+    s = correcta(s, (t += 5_000));
+  }
+  assert.equal(s.fase, 'fin');
+  assert.equal(resultado(s).puntajes[0].aciertos, 27);
+  assert.equal(resultado(s).puntajes[1].aciertos, 27);
+});
+
+test('sin tiempo: los turnos y el traspaso funcionan igual, y deshacer no rompe nada', () => {
+  let s = iniciar('dos', { tiempoMs: null });
+  s = incorrecta(s, 5_000);
+  assert.equal(s.fase, 'traspaso');
+  assert.equal(s.turno, 1);
+  s = deshacer(s, 9_000);
+  assert.equal(s.turno, 0);
+  assert.equal(s.jugadores[0].finished, false);
+  assert.equal(s.jugadores[0].remainingMs, null);
+});
+
+test('sin tiempo: el estado público lleva tiempoMs null y sigue sin respuestas', () => {
+  const s = iniciar('solo', { tiempoMs: null });
+  const pub = estadoPublico(s);
+  assert.equal(pub.tiempoMs, null);
+  assert.equal(pub.jugadores[0].remainingMs, null);
+  assert.ok(!JSON.stringify(pub).includes('respuesta'));
 });

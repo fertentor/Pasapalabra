@@ -49,15 +49,17 @@
           <label id="lblJ2">Jugador 2<input name="n2" maxlength="14" placeholder="Jugador 2"></label>
         </div>
 
-        <label>Rosco
+        <label><span id="txtRosco1">Rosco del jugador 1</span>
           <select name="rosco" id="selRosco"><option value="azar">Cargando…</option></select>
         </label>
 
-        <label class="check" id="lblDistinto"><input type="checkbox" name="distinto">
-          Un rosco distinto para cada jugador</label>
+        <label id="lblRosco2">Rosco del jugador 2
+          <select name="rosco2" id="selRosco2"><option value="distinto">Cargando…</option></select>
+        </label>
 
         <label>Tiempo por jugador
           <select name="tiempo">
+            <option value="0">Sin tiempo</option>
             <option value="90">1:30</option>
             <option value="120">2:00</option>
             <option value="150" selected>2:30 (como en el programa)</option>
